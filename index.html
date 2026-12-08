@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Info Diagnostics &amp; Command Reference</title>
+    <meta
+      name="description"
+      content="Paste Windows or macOS system info to find issues and get practical solutions, or look up system commands by scenario. Runs locally in your browser."
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="page-header">
+        <h1>System Info Diagnostics</h1>
+        <p class="subtitle">
+          Paste system output from Windows or macOS to detect hardware, OS, memory, storage,
+          battery, and network issues with practical fixes — or browse system commands by scenario.
+          Everything runs locally in your browser.
+        </p>
+      </header>
+
+      <main>
+        <!-- ==================== SECTION 1: ANALYZER ==================== -->
+        <section class="section" aria-labelledby="analyzer-heading">
+          <div class="section-head">
+            <h2 id="analyzer-heading">1. Diagnose System Info</h2>
+            <p class="muted">
+              Collect system info using one of the commands below, or paste any existing
+              <code>systeminfo</code>, <code>system_profiler</code>, <code>df -h</code>, crash stop
+              code, or plain hardware description.
+            </p>
+          </div>
+
+          <div class="collector-box">
+            <div class="collector-top">
+              <span class="label-caps">Quick Collect Command</span>
+              <div class="segmented" id="collector-tabs" role="tablist" aria-label="Collector OS"></div>
+            </div>
+            <p class="collector-note" id="collector-note"></p>
+            <div class="code-row">
+              <pre class="code-block"><code id="collector-command"></code></pre>
+              <button type="button" class="btn btn-copy" id="copy-collector-btn">Copy</button>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label for="sysinfo-input" class="field-label">Paste system output or specs</label>
+            <textarea
+              id="sysinfo-input"
+              class="textarea"
+              rows="9"
+              spellcheck="false"
+              placeholder="Paste output from Windows (systeminfo / PowerShell) or macOS (sw_vers, system_profiler, df -h, vm.swapusage), or describe specs like: Windows 10, 8GB RAM, 9GB free disk, battery 72%..."
+            ></textarea>
+          </div>
+
+          <div class="symptoms-block">
+            <span class="field-label">Optional: select any symptoms you are experiencing</span>
+            <div class="symptom-list" id="symptom-list"></div>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" class="btn btn-primary" id="analyze-btn">
+              Analyze System Info
+            </button>
+            <button type="button" class="btn btn-secondary" id="sample-win-btn">
+              Load Windows Sample
+            </button>
+            <button type="button" class="btn btn-secondary" id="sample-mac-btn">
+              Load macOS Sample
+            </button>
+            <button type="button" class="btn btn-ghost" id="clear-btn">Clear</button>
+          </div>
+
+          <div id="results-panel" class="results-panel" hidden aria-live="polite">
+            <div class="results-header">
+              <div>
+                <h3>Diagnostic Results</h3>
+                <p id="results-counts" class="muted"></p>
+              </div>
+              <button type="button" class="btn btn-secondary" id="copy-report-btn">
+                Copy Report (Markdown)
+              </button>
+            </div>
+
+            <div id="profile-summary" class="profile-summary" hidden></div>
+
+            <div id="findings-list" class="findings-list"></div>
+
+            <div id="passed-block" class="passed-block" hidden>
+              <h4>Checks Passed</h4>
+              <ul id="passed-list" class="passed-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== SECTION 2: COMMAND REFERENCE ==================== -->
+        <section class="section" aria-labelledby="commands-heading">
+          <div class="section-head">
+            <h2 id="commands-heading">2. Windows &amp; macOS Command Reference</h2>
+            <p class="muted">
+              Clean list of system info, health check, network, and repair commands organized by
+              scenario. Click Copy on any command to run it in PowerShell, Command Prompt, or
+              Terminal.
+            </p>
+          </div>
+
+          <div class="filter-bar">
+            <input
+              type="search"
+              id="cmd-search"
+              class="search-input"
+              placeholder="Search commands or scenarios (e.g. battery, dns, ram, smart, bsod, wifi)..."
+              aria-label="Search commands"
+            />
+            <div class="segmented" id="os-filter" role="group" aria-label="Filter by operating system">
+              <button type="button" class="seg-btn is-active" data-os="all">All OS</button>
+              <button type="button" class="seg-btn" data-os="windows">Windows</button>
+              <button type="button" class="seg-btn" data-os="macos">macOS</button>
+            </div>
+          </div>
+
+          <div class="scenario-filters" id="scenario-filters" role="group" aria-label="Filter by scenario"></div>
+
+          <p class="results-meta" id="cmd-count"></p>
+
+          <div id="commands-container" class="commands-container"></div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <p class="footer-credit">
+          developed by
+          <a href="https://sarjakkhanal.com" target="_blank" rel="noopener noreferrer"
+            >Sarjak khanal</a
+          >
+        </p>
+        <p class="footer-note">
+          Static client-side tool. No API keys, no backend, no system data leaves your device.
+        </p>
+      </footer>
+    </div>
+
+    <script src="data/commands.js" defer></script>
+    <script src="js/analyzer.js" defer></script>
+    <script src="js/app.js" defer></script>
+  </body>
+</html>

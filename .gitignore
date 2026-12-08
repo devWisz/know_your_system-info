@@ -1,0 +1,15 @@
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment and secret files (none required for this static project)
+.env
+.env.*
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+tmp/
